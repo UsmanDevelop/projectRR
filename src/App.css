@@ -1,0 +1,1324 @@
+/* ============================================================
+   shell
+============================================================ */
+.app {
+  position: relative;
+  min-height: 100svh;
+  background:
+    radial-gradient(90rem 50rem at 50% -20%, #fffdf6 0%, rgba(255, 253, 246, 0) 60%),
+    radial-gradient(60rem 40rem at 115% 110%, #f7e7db 0%, rgba(247, 231, 219, 0) 55%),
+    var(--paper);
+}
+
+.stage {
+  position: relative;
+  z-index: 1;
+  min-height: 100svh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(1.25rem, 4vw, 3.5rem) clamp(1rem, 4vw, 2rem);
+  animation: screen-in 0.55s cubic-bezier(0.22, 0.75, 0.28, 1) both;
+}
+
+.screen {
+  width: 100%;
+  max-width: 960px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: clamp(0.9rem, 2.4vw, 1.4rem);
+}
+
+/* ============================================================
+   type
+============================================================ */
+.kicker {
+  font-family: var(--font-ui);
+  font-size: clamp(0.66rem, 1.4vw, 0.78rem);
+  font-weight: 700;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+  opacity: 0.85;
+}
+
+.display {
+  font-family: var(--font-display);
+  font-weight: 700;
+  color: var(--coral);
+  font-size: clamp(2.6rem, 7.5vw, 4.5rem);
+  line-height: 0.96;
+  letter-spacing: 0.005em;
+  text-wrap: balance;
+}
+
+.display--md {
+  font-size: clamp(2.2rem, 6vw, 3.6rem);
+}
+
+.display--xl {
+  font-size: clamp(3.1rem, 9.5vw, 5.6rem);
+}
+
+.sub {
+  font-family: var(--font-hand);
+  font-size: clamp(1.3rem, 2.4vw, 1.65rem);
+  line-height: 1.3;
+  color: var(--ink-soft);
+  max-width: 46ch;
+}
+
+/* ============================================================
+   buttons
+============================================================ */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45em;
+  font-family: var(--font-ui);
+  font-weight: 700;
+  font-size: clamp(0.95rem, 2vw, 1.05rem);
+  letter-spacing: 0.01em;
+  padding: 0.9em 1.75em;
+  border-radius: 999px;
+  border: 2px solid var(--ink);
+  background: var(--ink);
+  color: #fff9f0;
+  cursor: pointer;
+  user-select: none;
+  box-shadow: 0 5px 0 rgba(60, 47, 43, 0.22);
+  transition:
+    transform 0.18s ease,
+    box-shadow 0.18s ease,
+    background 0.18s ease;
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 7px 0 rgba(60, 47, 43, 0.2);
+}
+
+.btn:active {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 rgba(60, 47, 43, 0.2);
+}
+
+.btn--coral {
+  background: var(--coral);
+  border-color: var(--coral);
+  color: #fff9f0;
+  box-shadow: 0 5px 0 var(--coral-deep);
+}
+
+.btn--coral:hover {
+  box-shadow: 0 7px 0 var(--coral-deep);
+}
+
+.btn--ghost {
+  background: transparent;
+  color: var(--ink);
+  border-color: var(--ink);
+  box-shadow: none;
+}
+
+.btn--ghost:hover {
+  background: rgba(60, 47, 43, 0.06);
+  box-shadow: none;
+}
+
+.btn--ink {
+  background: var(--ink);
+  border-color: var(--ink);
+}
+
+.btn--small {
+  font-size: 0.85rem;
+  padding: 0.7em 1.25em;
+}
+
+.btn-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.8rem 1rem;
+}
+
+/* ============================================================
+   doodles + backdrop
+============================================================ */
+.doodle {
+  display: inline-block;
+  width: 22px;
+  height: 22px;
+  flex: none;
+}
+
+.backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.falling-hearts {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.falling-heart {
+  position: absolute;
+  top: 0;
+  width: var(--size, 18px);
+  height: var(--size, 18px);
+  color: var(--color, var(--pink-deep));
+  opacity: var(--opacity, 0.3);
+  animation: heart-fall var(--duration, 14s) linear infinite;
+  animation-delay: var(--delay, 0s);
+  will-change: transform;
+}
+
+@keyframes heart-fall {
+  0% {
+    transform: translateY(-15vh) rotate(-8deg);
+  }
+  100% {
+    transform: translateY(115vh) rotate(18deg);
+  }
+}
+
+.rising-balloons {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.rising-balloon {
+  position: absolute;
+  top: 0;
+  width: var(--size, 26px);
+  height: auto;
+  color: var(--color, var(--pink-deep));
+  opacity: var(--opacity, 0.25);
+  animation: balloon-rise var(--duration, 18s) linear infinite;
+  animation-delay: var(--delay, 0s);
+  will-change: transform;
+}
+
+@keyframes balloon-rise {
+  0% {
+    transform: translateY(110vh) rotate(var(--r, 0deg));
+  }
+  100% {
+    transform: translateY(-30vh) rotate(calc(var(--r, 0deg) + 12deg));
+  }
+}
+
+.bg-doodle {
+  position: absolute;
+  opacity: 0.32;
+  animation: floaty 9s ease-in-out infinite;
+}
+
+.bg-doodle:nth-child(2n) {
+  animation-delay: -3s;
+}
+
+.bg-doodle:nth-child(3n) {
+  animation-delay: -6s;
+}
+
+/* Random stars: fade out, jump to a new spot, fade back in */
+.twinkle-star {
+  position: absolute;
+  width: var(--size, 18px);
+  height: var(--size, 18px);
+  color: var(--color, var(--yellow));
+  animation: twinkle var(--duration, 1.4s) ease-in-out infinite;
+  animation-delay: var(--delay, 0s);
+  will-change: transform, opacity;
+}
+
+@keyframes twinkle {
+  0%,
+  100% {
+    transform: scale(0.75) rotate(var(--r, 0deg));
+    opacity: 0.15;
+  }
+  50% {
+    transform: scale(1.1) rotate(var(--r, 0deg));
+    opacity: var(--peak, 0.6);
+  }
+}
+
+.bg-doodle.d1 {
+  top: 10%;
+  left: 7%;
+  width: 26px;
+  height: 26px;
+  color: var(--pink-deep);
+  --r: -12deg;
+}
+
+.bg-doodle.d2 {
+  top: 21%;
+  right: 9%;
+  width: 28px;
+  height: 28px;
+  color: var(--yellow);
+  opacity: 0.5;
+  --r: 8deg;
+}
+
+.bg-doodle.d3 {
+  bottom: 15%;
+  left: 9%;
+  width: 19px;
+  height: 19px;
+  color: var(--coral);
+  opacity: 0.28;
+  --r: 14deg;
+}
+
+.bg-doodle.d4 {
+  top: 60%;
+  right: 5%;
+  width: 27px;
+  height: 50px;
+  color: var(--pink-deep);
+  opacity: 0.35;
+  --r: 4deg;
+}
+
+.bg-doodle.d5 {
+  top: 7%;
+  left: 47%;
+  width: 17px;
+  height: 17px;
+  color: var(--yellow);
+  opacity: 0.4;
+}
+
+.bg-doodle.d6 {
+  top: 40%;
+  left: 3.5%;
+  width: 16px;
+  height: 16px;
+  color: var(--pink-deep);
+  opacity: 0.3;
+}
+
+.bg-doodle.d7 {
+  bottom: 24%;
+  right: 16%;
+  width: 21px;
+  height: 21px;
+  color: var(--coral);
+  opacity: 0.28;
+}
+
+.bg-doodle.d8 {
+  bottom: 7%;
+  right: 30%;
+  width: 17px;
+  height: 17px;
+  color: var(--pink-deep);
+  opacity: 0.3;
+}
+
+.bg-doodle.d9 {
+  top: 15%;
+  left: 27%;
+  width: 15px;
+  height: 15px;
+  color: var(--yellow);
+  --r: -6deg;
+}
+
+.bg-doodle.d10 {
+  top: 33%;
+  right: 23%;
+  width: 20px;
+  height: 20px;
+  color: var(--yellow);
+  --r: 10deg;
+}
+
+.bg-doodle.d11 {
+  bottom: 29%;
+  left: 25%;
+  width: 14px;
+  height: 14px;
+  color: var(--yellow);
+  --r: 18deg;
+}
+
+.bg-doodle.d12 {
+  top: 66%;
+  left: 51%;
+  width: 18px;
+  height: 18px;
+  color: var(--coral);
+  --r: -14deg;
+}
+
+.bg-doodle.d13 {
+  top: 11%;
+  right: 32%;
+  width: 13px;
+  height: 13px;
+  color: var(--yellow);
+  --r: 4deg;
+}
+
+.bg-doodle.d14 {
+  bottom: 11%;
+  right: 43%;
+  width: 16px;
+  height: 16px;
+  color: var(--coral);
+  --r: -8deg;
+}
+
+/* ============================================================
+   confetti
+============================================================ */
+.confetti {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.confetti-piece {
+  position: absolute;
+  top: 0;
+  border-radius: 2px;
+  animation: confetti-fall linear infinite;
+  will-change: transform;
+}
+
+.confetti-piece.is-round {
+  border-radius: 999px;
+}
+
+/* ============================================================
+   penguins
+============================================================ */
+.penguin {
+  width: clamp(88px, 16vw, 128px);
+  height: auto;
+  filter: drop-shadow(0 14px 16px rgba(80, 50, 40, 0.14));
+}
+
+.penguin-peek {
+  width: clamp(165px, 30vw, 245px);
+  height: auto;
+  filter: drop-shadow(0 22px 24px rgba(80, 50, 40, 0.16));
+}
+
+/* ============================================================
+   gift screen
+============================================================ */
+.gift-penguin {
+  position: relative;
+  margin-block: 0.3rem;
+  animation: bob 0.5s ease-in-out infinite;
+}
+
+.gift-penguin .penguin {
+  width: clamp(140px, 26vw, 198px);
+}
+
+.gift-penguin .sp1 {
+  position: absolute;
+  top: 2%;
+  right: -22%;
+  width: 27px;
+  height: 27px;
+  color: var(--yellow);
+}
+
+.gift-penguin .sp2 {
+  position: absolute;
+  bottom: 14%;
+  left: -20%;
+  width: 17px;
+  height: 17px;
+  color: var(--pink-deep);
+}
+
+.gift-penguin .sp3 {
+  position: absolute;
+  top: 34%;
+  left: -14%;
+  width: 19px;
+  height: 19px;
+  color: var(--coral);
+  opacity: 0.7;
+}
+
+/* ============================================================
+   why screen
+============================================================ */
+.why-screen .penguin {
+  width: clamp(92px, 16vw, 118px);
+  opacity: 0.95;
+}
+
+/* The crying penguin only shows up on small (touch) screens */
+.why-cry {
+  display: none;
+}
+
+@media (max-width: 640px) {
+  .why-penguin {
+    display: none;
+  }
+
+  .why-cry {
+    display: block;
+  }
+}
+
+.penguin--crying .tear {
+  animation: tear-fall 1.8s ease-in infinite;
+}
+
+.penguin--crying .tear + .tear {
+  animation-delay: 0.9s;
+}
+
+@keyframes tear-fall {
+  0% {
+    opacity: 0;
+    transform: translateY(-3px);
+  }
+  20%,
+  80% {
+    opacity: 0.95;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(9px);
+  }
+}
+
+/* ============================================================
+   birthday screen
+============================================================ */
+.birthday-screen {
+  max-width: 760px;
+}
+
+.birthday-title {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.birthday-name {
+  font-family: var(--font-hand);
+  font-weight: 700;
+  font-size: 0.56em;
+  line-height: 1.5;
+  letter-spacing: normal;
+  color: var(--pink-deep);
+  margin-top: 0.35rem;
+}
+
+.birthday-art {
+  position: relative;
+  display: inline-flex;
+  justify-content: center;
+}
+
+.birthday-art .penguin-peek {
+  animation: bob 5s ease-in-out infinite;
+}
+
+.birthday-art .bs1 {
+  position: absolute;
+  top: 6%;
+  left: -12%;
+  width: 26px;
+  height: 26px;
+  color: var(--yellow);
+}
+
+.birthday-art .bs2 {
+  position: absolute;
+  bottom: 26%;
+  right: -10%;
+  width: 20px;
+  height: 20px;
+  color: var(--pink-deep);
+}
+
+.birthday-art .bh1 {
+  position: absolute;
+  top: 12%;
+  right: -4%;
+  width: 18px;
+  height: 18px;
+  color: var(--coral);
+  opacity: 0.8;
+}
+
+/* ============================================================
+   choose screen
+============================================================ */
+.choose-screen {
+  max-width: 860px;
+}
+
+.squiggle {
+  width: clamp(140px, 24vw, 210px);
+  height: 14px;
+  color: var(--coral);
+  opacity: 0.7;
+  margin-top: -0.35rem;
+}
+
+.penguin-row {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: clamp(0.4rem, 3.5vw, 3rem);
+  margin-top: clamp(0.4rem, 1.6vw, 1rem);
+}
+
+.penguin-choice {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.5rem 0.35rem 0.25rem;
+  background: none;
+  border: 0;
+  border-radius: 1.25rem;
+  cursor: pointer;
+  transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1);
+  -webkit-tap-highlight-color: transparent;
+}
+
+.penguin-choice:hover,
+.penguin-choice:focus-visible {
+  transform: translateY(-10px);
+}
+
+.penguin-choice .penguin {
+  transition: transform 0.3s ease, filter 0.3s ease;
+}
+
+.penguin-choice:nth-child(1) .penguin {
+  transform: rotate(-4deg);
+}
+
+.penguin-choice:nth-child(2) .penguin {
+  transform: translateY(-8px);
+}
+
+.penguin-choice:nth-child(3) .penguin {
+  transform: rotate(4deg);
+}
+
+.penguin-choice:hover .penguin,
+.penguin-choice:focus-visible .penguin {
+  animation: wiggle 0.55s ease-in-out;
+  filter: drop-shadow(0 18px 18px rgba(80, 50, 40, 0.17));
+}
+
+.penguin-label {
+  font-family: var(--font-hand);
+  font-size: clamp(1rem, 2.4vw, 1.25rem);
+  color: var(--ink-soft);
+  white-space: nowrap;
+  transition: color 0.2s;
+}
+
+.penguin-choice.is-visited .penguin-label {
+  color: var(--coral);
+}
+
+.penguin-badge {
+  position: absolute;
+  top: 0;
+  right: 4%;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: #fff7ee;
+  color: var(--coral);
+  font-size: 15px;
+  box-shadow: 0 2px 6px rgba(80, 50, 40, 0.16);
+  animation: pop 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+.finale-wrap {
+  margin-top: clamp(0.8rem, 2vw, 1.3rem);
+  animation: pop 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+/* ============================================================
+   washi tape
+============================================================ */
+.washi {
+  position: absolute;
+  background: repeating-linear-gradient(
+    45deg,
+    rgba(242, 193, 132, 0.6) 0 6px,
+    rgba(248, 214, 164, 0.55) 6px 12px
+  );
+  clip-path: polygon(2% 0, 98% 0, 100% 22%, 97% 100%, 3% 100%, 0 78%);
+  box-shadow: 0 2px 5px rgba(80, 50, 40, 0.08);
+  z-index: 2;
+}
+
+.washi--top {
+  top: -16px;
+  left: 50%;
+  width: 96px;
+  height: 30px;
+  transform: translateX(-50%) rotate(-2deg);
+}
+
+.washi--corner {
+  bottom: 14px;
+  left: 18px;
+  width: 64px;
+  height: 24px;
+  transform: rotate(-8deg);
+}
+
+/* ============================================================
+   letter
+============================================================ */
+.letter-screen {
+  max-width: 780px;
+}
+
+.letter-card {
+  position: relative;
+  width: 100%;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.65), rgba(255, 255, 255, 0) 30%),
+    var(--card);
+  border-radius: 8px;
+  padding: clamp(1.5rem, 4.5vw, 2.8rem);
+  box-shadow: 0 30px 60px -30px rgba(97, 62, 48, 0.5);
+  transform: rotate(-0.5deg);
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(0.8rem, 2vw, 1.2rem);
+}
+
+.letter-card > .display {
+  align-self: center;
+  text-align: center;
+}
+
+.letter-inner {
+  display: grid;
+  grid-template-columns: 190px minmax(0, 1fr);
+  gap: clamp(1rem, 3vw, 2rem);
+  align-items: start;
+}
+
+.letter-polaroid {
+  --w: 178px;
+}
+
+.letter-body p {
+  position: relative;
+  font-family: var(--font-hand);
+  font-size: clamp(1.2rem, 2.2vw, 1.45rem);
+  line-height: 1.4;
+  color: var(--ink);
+  margin-bottom: 0.8em;
+}
+
+.letter-body p:first-child {
+  color: var(--coral);
+  font-weight: 600;
+}
+
+.letter-sign {
+  font-family: var(--font-hand);
+  font-size: clamp(1.35rem, 2.6vw, 1.7rem);
+  color: var(--coral);
+  text-align: right;
+  white-space: pre-line;
+  margin-top: 0.2rem;
+}
+
+/* typewriter letter — the ghost keeps the final height so nothing jumps */
+.letter-card.is-typing {
+  cursor: pointer;
+}
+
+.type-ghost {
+  visibility: hidden;
+}
+
+.type-live {
+  position: absolute;
+  inset: 0;
+}
+
+.type-caret {
+  display: inline-block;
+  width: 0.075em;
+  min-width: 2px;
+  height: 1.05em;
+  margin-left: 0.09em;
+  vertical-align: -0.16em;
+  border-radius: 1px;
+  background: currentColor;
+  opacity: 0.85;
+  animation: type-blink 0.9s steps(2, start) infinite;
+}
+
+@keyframes type-blink {
+  0%,
+  49% {
+    opacity: 0.85;
+  }
+
+  50%,
+  100% {
+    opacity: 0;
+  }
+}
+
+.letter-doodle {
+  position: absolute;
+  right: 8%;
+  bottom: 5%;
+  width: 25px;
+  height: 25px;
+  color: var(--pink-deep);
+  opacity: 0.7;
+  transform: rotate(12deg);
+}
+
+/* ============================================================
+   polaroid photos
+============================================================ */
+.polaroid {
+  --w: 190px;
+  width: var(--w);
+  flex: none;
+  background: #fffefa;
+  padding: 9px 9px 0;
+  border-radius: 3px;
+  box-shadow:
+    0 20px 34px -20px rgba(80, 50, 40, 0.45),
+    0 2px 4px rgba(80, 50, 40, 0.06);
+  transform: rotate(var(--rot, -3deg));
+  position: relative;
+}
+
+.polaroid-frame {
+  position: relative;
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+  background: #f4d7ca;
+}
+
+.polaroid-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.polaroid-ph {
+  width: 100%;
+  height: 100%;
+  position: relative;
+}
+
+.ph-art {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.ph-hint {
+  position: absolute;
+  right: 6px;
+  bottom: 3px;
+  font-family: var(--font-hand);
+  font-size: 0.85rem;
+  color: rgba(120, 80, 66, 0.65);
+  letter-spacing: 0.02em;
+}
+
+.polaroid figcaption {
+  font-family: var(--font-hand);
+  font-size: clamp(1.05rem, 2vw, 1.25rem);
+  line-height: 1.15;
+  color: var(--ink-soft);
+  text-align: center;
+  padding: 0.5rem 0.15rem 0.7rem;
+  min-height: 3.1em;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.polaroid .tape {
+  position: absolute;
+  top: -11px;
+  left: 50%;
+  width: 74px;
+  height: 24px;
+  transform: translateX(-50%) rotate(-3deg);
+  background: linear-gradient(180deg, rgba(243, 202, 143, 0.8), rgba(238, 188, 120, 0.7));
+  clip-path: polygon(2% 0, 98% 0, 100% 18%, 98% 100%, 2% 100%, 0 82%);
+  box-shadow: 0 2px 5px rgba(80, 50, 40, 0.08);
+  z-index: 2;
+}
+
+/* ============================================================
+   memories
+============================================================ */
+.memories-screen {
+  max-width: 900px;
+}
+
+.memory-board {
+  position: relative;
+  width: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: center;
+  gap: clamp(1rem, 2.6vw, 1.8rem);
+  padding: clamp(0.6rem, 2vw, 1.4rem) 0;
+}
+
+.memory-board .polaroid {
+  --w: clamp(140px, 20vw, 190px);
+  animation: memory-photo-in 0.65s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+  animation-delay: var(--in-delay, 0s);
+}
+
+.memory-board .polaroid:nth-child(even) {
+  margin-top: clamp(1.2rem, 3vw, 2.4rem);
+}
+
+.memory-board .doodle {
+  position: absolute;
+}
+
+.memory-balloon {
+  top: -7%;
+  left: 2%;
+  width: 32px;
+  height: 58px;
+  color: var(--pink-deep);
+  opacity: 0.75;
+  animation: floaty 8s ease-in-out infinite;
+}
+
+.memory-heart {
+  right: 4%;
+  top: 0;
+  width: 23px;
+  height: 23px;
+  color: var(--coral);
+  opacity: 0.55;
+  animation: floaty 7s ease-in-out infinite reverse;
+}
+
+.memory-sparkle {
+  bottom: 2%;
+  right: 11%;
+  width: 20px;
+  height: 20px;
+  color: var(--yellow);
+  opacity: 0.9;
+}
+
+/* ============================================================
+   valentine
+============================================================ */
+.valentine-screen {
+  max-width: 640px;
+}
+
+.valentine-photo {
+  position: relative;
+  display: inline-flex;
+  margin: 0.3rem 0;
+}
+
+.valentine-photo .polaroid {
+  --w: clamp(180px, 30vw, 235px);
+}
+
+.valentine-heart {
+  position: absolute;
+  top: -12px;
+  right: -22px;
+  width: 26px;
+  height: 26px;
+  color: var(--coral);
+  animation: floaty 6s ease-in-out infinite;
+}
+
+.valentine-heart.h2 {
+  top: auto;
+  bottom: 10px;
+  right: auto;
+  left: -24px;
+  width: 18px;
+  height: 18px;
+  color: var(--pink-deep);
+  animation-delay: -3s;
+}
+
+/* ============================================================
+   screen nav
+============================================================ */
+.screen-nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.7rem;
+  margin-top: 0.4rem;
+}
+
+/* ============================================================
+   miss you
+============================================================ */
+.miss-screen {
+  max-width: 720px;
+}
+
+.miss-card {
+  position: relative;
+  width: 100%;
+  background: var(--card);
+  border-radius: 10px;
+  padding: clamp(1.8rem, 5vw, 3rem) clamp(1.4rem, 5vw, 3rem);
+  box-shadow: 0 30px 60px -30px rgba(97, 62, 48, 0.45);
+  transform: rotate(0.5deg);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(0.8rem, 2vw, 1.1rem);
+}
+
+.miss-sub {
+  font-family: var(--font-hand);
+  font-weight: 700;
+  font-size: clamp(2.4rem, 7vw, 3.6rem);
+  line-height: 1;
+  color: var(--coral);
+  transform: rotate(-2deg);
+}
+
+.miss-art {
+  position: relative;
+}
+
+.miss-balloon {
+  position: absolute;
+  top: -20px;
+  right: -38px;
+  width: 30px;
+  height: 54px;
+  color: var(--pink-deep);
+  animation: floaty 7s ease-in-out infinite;
+}
+
+/* ============================================================
+   love you
+============================================================ */
+.love-screen {
+  max-width: 760px;
+}
+
+.love-card {
+  position: relative;
+  width: min(100%, 660px);
+  container-type: inline-size;
+  background: #fdf7ec;
+  border: clamp(6px, 1vw, 10px) solid var(--orange);
+  border-radius: clamp(12px, 3vw, 20px);
+  box-shadow: 0 34px 70px -36px rgba(120, 70, 45, 0.55);
+  transform: rotate(-1.2deg);
+  padding: clamp(2.2rem, 7vw, 4.2rem) clamp(1.5rem, 7vw, 4.5rem);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(0.7rem, 2vw, 1.1rem);
+}
+
+.love-hearts {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  color: var(--coral);
+}
+
+.love-hearts .doodle {
+  width: 17px;
+  height: 17px;
+  animation: heartbeat 1.8s ease-in-out infinite;
+}
+
+.love-hearts .doodle:nth-child(2) {
+  width: 22px;
+  height: 22px;
+  color: var(--pink-deep);
+  animation-delay: 0.2s;
+}
+
+.love-hearts .doodle:nth-child(3) {
+  animation-delay: 0.4s;
+}
+
+.love-title {
+  font-family: var(--font-hand);
+  font-weight: 700;
+  /* fallback for browsers without container query units */
+  font-size: clamp(3.2rem, 12vw, 6rem);
+  /* scale with the card so the whole title fits on one line */
+  font-size: clamp(1rem, 9.2cqw, 5rem);
+  line-height: 0.92;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--coral);
+  text-align: center;
+  white-space: nowrap;
+}
+
+.love-text {
+  font-family: var(--font-hand);
+  font-size: clamp(1.25rem, 2.6vw, 1.6rem);
+  line-height: 1.35;
+  color: var(--ink);
+  max-width: 30ch;
+  text-align: center;
+}
+
+.love-sign {
+  font-family: var(--font-ui);
+  font-size: clamp(0.62rem, 1.4vw, 0.72rem);
+  font-weight: 600;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+  opacity: 0.85;
+  margin-top: 0.3rem;
+}
+
+/* ============================================================
+   animations
+============================================================ */
+@keyframes screen-in {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.99);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes bob {
+  0%, 100% {
+    transform: translateY(0) rotate(-1deg);
+  }
+  50% {
+    transform: translateY(-9px) rotate(1deg);
+  }
+}
+
+@keyframes wiggle {
+  0%,
+  100% {
+    transform: rotate(0);
+  }
+  25% {
+    transform: rotate(-5deg) translateY(-4px);
+  }
+  60% {
+    transform: rotate(5deg) translateY(-6px);
+  }
+}
+
+@keyframes floaty {
+  0%,
+  100% {
+    transform: translateY(0) rotate(var(--r, 0deg));
+  }
+  50% {
+    transform: translateY(-12px) rotate(calc(var(--r, 0deg) + 5deg));
+  }
+}
+
+@keyframes pop {
+  0% {
+    opacity: 0;
+    transform: scale(0.7);
+  }
+  65% {
+    transform: scale(1.05);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes memory-photo-in {
+  0% {
+    opacity: 0;
+    transform: translateY(30px) scale(0.8) rotate(calc(var(--rot, -3deg) - 6deg));
+  }
+  65% {
+    opacity: 1;
+    transform: translateY(-4px) scale(1.03) rotate(calc(var(--rot, -3deg) + 2deg));
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1) rotate(var(--rot, -3deg));
+  }
+}
+
+@keyframes heartbeat {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  20% {
+    transform: scale(1.18);
+  }
+  40% {
+    transform: scale(1);
+  }
+  60% {
+    transform: scale(1.12);
+  }
+}
+
+@keyframes confetti-fall {
+  0% {
+    transform: translate3d(0, -12vh, 0) rotate(0deg);
+    opacity: 0;
+  }
+  6% {
+    opacity: 1;
+  }
+  100% {
+    transform: translate3d(var(--drift, 0px), 108vh, 0) rotate(var(--spin, 540deg));
+    opacity: 1;
+  }
+}
+
+/* ============================================================
+   small screens
+============================================================ */
+@media (max-width: 640px) {
+  .penguin {
+    width: clamp(74px, 21vw, 104px);
+  }
+
+  .penguin-row {
+    gap: 0.35rem;
+  }
+
+  .penguin-label {
+    font-size: 0.95rem;
+  }
+
+  .bg-doodle.d5,
+  .bg-doodle.d7,
+  .bg-doodle.d8 {
+    display: none;
+  }
+
+  .memory-board .polaroid {
+    --w: clamp(132px, 40vw, 168px);
+  }
+
+  .memory-board .polaroid:nth-child(even) {
+    margin-top: 1rem;
+  }
+
+  .letter-card {
+    padding: 1.4rem 1.15rem 1.6rem;
+  }
+
+  .letter-inner {
+    grid-template-columns: 1fr;
+    justify-items: center;
+  }
+
+  .letter-body p {
+    text-align: left;
+  }
+
+  .letter-polaroid {
+    --w: 160px;
+  }
+
+  .washi--corner {
+    display: none;
+  }
+
+  .love-card {
+    padding: 2rem 1.1rem 2.2rem;
+  }
+
+  .gift-penguin .sp1 {
+    right: -14%;
+  }
+
+  .birthday-art .bs1 {
+    left: -8%;
+  }
+
+  .birthday-art .bs2 {
+    right: -6%;
+  }
+}
+
+/* ============================================================
+   reduced motion
+============================================================ */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .confetti {
+    display: none;
+  }
+
+  .memory-board .polaroid {
+    animation-delay: 0s !important;
+  }
+}

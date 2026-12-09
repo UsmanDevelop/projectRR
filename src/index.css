@@ -1,0 +1,84 @@
+:root {
+  /* palette */
+  --paper: #faf5ec;
+  --paper-deep: #f5eee2;
+  --card: #fffdf6;
+  --ink: #3c2f2b;
+  --ink-soft: #7a6a63;
+  --coral: #c95b45;
+  --coral-deep: #a3452f;
+  --orange: #e8864f;
+  --pink: #f3b6c5;
+  --pink-deep: #d98ca6;
+  --yellow: #f2c14e;
+
+  /* type */
+  --font-display: 'Gaegu', 'Comic Sans MS', cursive;
+  --font-hand: 'Caveat', 'Segoe Script', 'Baloo Bhaijaan 2', cursive;
+  --font-ui: 'Quicksand', system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  color-scheme: light;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-ui);
+}
+
+/* paper grain */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0.18;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.4'/%3E%3C/svg%3E");
+  background-size: 180px;
+}
+
+h1,
+h2,
+h3,
+p,
+figure {
+  margin: 0;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+:focus-visible {
+  outline: 3px solid var(--coral);
+  outline-offset: 3px;
+  border-radius: 10px;
+}
+
+::selection {
+  background: var(--pink);
+  color: var(--ink);
+}
